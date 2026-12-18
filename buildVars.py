@@ -10,7 +10,6 @@ from site_scons.site_tools.NVDATool.typings import AddonInfo, BrailleTables, Sym
 # which returns whatever is given to it as an argument.
 from site_scons.site_tools.NVDATool.utils import _
 
-
 # Add-on information variables
 addon_info = AddonInfo(
 	# add-on Name/identifier, internal for NVDA
@@ -21,7 +20,9 @@ addon_info = AddonInfo(
 	addon_summary=_("Trilingual Speech Manager (TSM)"),
 	# Add-on description
 	# Translators: Long description to be shown for this add-on on add-on information from add-on store
-	addon_description=_("""Automatically switches speech synthesizers and voices across up to 10 languages (including Japanese, English, French, and more) with a multi-category settings dialog, per-language rate/rate boost/volume control, and markup-aware offline detection."""),
+	addon_description=_(
+		"""Automatically switches speech synthesizers and voices across up to 10 languages (including Japanese, English, French, and more) with a multi-category settings dialog, per-language rate/rate boost/volume control, and markup-aware offline detection."""
+	),
 	# version
 	addon_version="0.2.2",
 	# Brief changelog for this version
@@ -60,7 +61,11 @@ addon_info = AddonInfo(
 # pythonSources = ["addon/globalPlugins/*.py"]
 # For more information on SCons Glob expressions please take a look at:
 # https://scons.org/doc/production/HTML/scons-user/apd.html
-pythonSources: list[str] = ["addon/synthDrivers/*.py", "addon/synthDrivers/_tsmCore/*.py", "addon/globalPlugins/tsm/*.py"]
+pythonSources: list[str] = [
+	"addon/synthDrivers/*.py",
+	"addon/synthDrivers/_tsmCore/*.py",
+	"addon/globalPlugins/tsm/*.py",
+]
 
 # Files that contain strings for translation. Usually your python sources
 i18nSources: list[str] = pythonSources + ["buildVars.py"]
